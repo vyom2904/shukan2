@@ -1,9 +1,9 @@
 {
-  "name": "societyconnect-client",
+  "name": "shukan2-client",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "SocietyConnect PWA - resident & vehicle directory",
+  "description": "shukan2 PWA - resident & vehicle directory",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173",
     "build": "vite build",

@@ -1,5 +1,5 @@
-/* SocietyConnect service worker: caches the app shell, never caches private API data. */
-const CACHE_NAME = 'societyconnect-shell-v1';
+/* shukan2 service worker: caches the app shell, never caches private API data. */
+const CACHE_NAME = 'shukan2-shell-v2';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

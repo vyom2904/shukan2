@@ -31,14 +31,14 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-gradient-to-b from-brand-600 via-brand-700 to-slate-950 px-4 pb-10 pt-12">
+    <div className="flex min-h-dvh flex-col bg-gradient-to-b from-brand-600 via-brand-700 to-slate-950 px-4 pb-10 pt-[calc(3rem+env(safe-area-inset-top))]">
       <div className="mx-auto w-full max-w-md">
         <div className="flex items-center gap-3 text-white">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/15 backdrop-blur">
             <CarIcon className="h-7 w-7" />
           </span>
           <div>
-            <p className="text-xl font-bold leading-tight">SocietyConnect</p>
+            <p className="text-xl font-bold leading-tight">shukan2</p>
             <p className="text-sm text-white/70">Resident & vehicle directory</p>
           </div>
         </div>

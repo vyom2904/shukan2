@@ -1,4 +1,4 @@
-# SocietyConnect
+# shukan2
 
 A mobile-first PWA that answers one question in seconds: **"Whose car is blocking me?"**
 
@@ -156,7 +156,7 @@ After that, all further admins can be created from the UI.
 
 | Variable | Notes |
 | --- | --- |
-| `VITE_API_URL` | Backend origin, e.g. `https://societyconnect-api.onrender.com` (no `/api` suffix, no trailing slash). Empty in development. Changing it requires a rebuild. |
+| `VITE_API_URL` | Backend origin, e.g. `https://shukan2-api.onrender.com` (no `/api` suffix, no trailing slash). Empty in development. Changing it requires a rebuild. |
 
 ---
 
@@ -280,7 +280,7 @@ You need three free accounts: **MongoDB Atlas**, **Render**, **Vercel** (or Netl
 4. **Environment Variables →** `VITE_API_URL = https://<service>.onrender.com`
 5. Deploy. `client/vercel.json` already rewrites unknown paths to `index.html`, so `/profile` and `/admin` survive a
    refresh.
-6. Copy the final Vercel domain (e.g. `https://societyconnect.vercel.app`) and update **both** `CLIENT_ORIGINS` and
+6. Copy the final Vercel domain (e.g. `https://shukan2.vercel.app`) and update **both** `CLIENT_ORIGINS` and
    `PUBLIC_APP_URL` on Render, then redeploy the backend (Render → Manual Deploy). Otherwise the browser blocks the
    API with a CORS error and invite links point to the wrong host.
 
@@ -307,7 +307,7 @@ The app must be served over **HTTPS** (Vercel/Netlify provide this; `localhost` 
 
 1. Open the site → tap the **⋮** menu.
 2. Tap **Install app** (or *Add to Home screen*).
-3. Confirm — SocietyConnect appears in the app drawer and opens full-screen.
+3. Confirm — shukan2 appears in the app drawer and opens full-screen.
 
 **iPhone / iPad (Safari — Chrome on iOS cannot install PWAs)**
 

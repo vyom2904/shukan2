@@ -31,14 +31,14 @@ export default function Layout({ children }) {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 pt-[env(safe-area-inset-top)] backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
         <div className="mx-auto flex max-w-2xl items-center gap-2 px-4 py-2.5">
           <Link to="/" className="flex items-center gap-2.5">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-white shadow-sm">
               <CarIcon />
             </span>
             <span className="leading-tight">
-              <span className="block text-base font-bold">SocietyConnect</span>
+              <span className="block text-base font-bold">shukan2</span>
               <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
                 Society directory
               </span>

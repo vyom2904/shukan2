@@ -107,7 +107,7 @@ router.get(
       );
 
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', 'attachment; filename="societyconnect-vehicles.csv"');
+      res.setHeader('Content-Disposition', 'attachment; filename="shukan2-vehicles.csv"');
       return res.send(csv);
     }
 
@@ -179,7 +179,7 @@ router.get(
     );
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="societyconnect-members.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="shukan2-members.csv"');
     res.send(csv);
   })
 );
@@ -349,7 +349,7 @@ router.get(
     );
 
     res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-    res.setHeader('Content-Disposition', 'attachment; filename="societyconnect-import-template.csv"');
+    res.setHeader('Content-Disposition', 'attachment; filename="shukan2-import-template.csv"');
     res.send(csv);
   })
 );

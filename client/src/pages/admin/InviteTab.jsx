@@ -56,7 +56,7 @@ export default function InviteTab({ token }) {
     );
   }
 
-  const shareText = `Join our society directory on SocietyConnect. Register here and the committee will approve your access: ${invite.registerUrl}`;
+  const shareText = `Join our society directory on shukan2. Register here and the committee will approve your access: ${invite.registerUrl}`;
 
   return (
     <div className="space-y-4">
@@ -94,14 +94,14 @@ export default function InviteTab({ token }) {
 
         <div className="mx-auto mt-4 w-full max-w-[16rem] overflow-hidden rounded-xl bg-white p-2 shadow-sm">
           {qr ? (
-            <img src={qr} alt="QR code that opens the SocietyConnect registration page" className="w-full" />
+            <img src={qr} alt="QR code that opens the shukan2 registration page" className="w-full" />
           ) : (
             <div className="aspect-square animate-pulse rounded bg-slate-100" />
           )}
         </div>
 
         {qr ? (
-          <a href={qr} download="societyconnect-invite-qr.png" className="btn-secondary mt-4">
+          <a href={qr} download="shukan2-invite-qr.png" className="btn-secondary mt-4">
             <DownloadIcon />
             Download QR code
           </a>
