@@ -130,8 +130,13 @@ export default function Layout({ children }) {
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
-        <div>
-          <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))]">
+        {/* The status bar band is a touch darker, so the two areas read as separate. */}
+        <div
+          aria-hidden="true"
+          className="bg-slate-100/90 dark:bg-slate-900/90"
+          style={{ height: 'env(safe-area-inset-top)' }}
+        />
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-1.5">
             <Link to="/" className="flex items-center gap-2.5" aria-label="shukan2 home">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-600 text-white shadow-sm">
                 <CarIcon className="h-5 w-5" />
@@ -144,10 +149,9 @@ export default function Layout({ children }) {
               </span>
             </Link>
 
-            <div className="ml-auto flex items-center gap-1">
-              <ThemeToggle />
-              <AccountMenu />
-            </div>
+          <div className="ml-auto flex items-center gap-1">
+            <ThemeToggle />
+            <AccountMenu />
           </div>
         </div>
       </header>

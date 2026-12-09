@@ -136,7 +136,7 @@ export default function HomePage() {
         </div>
       </div>
 
-      <div className="sticky top-[calc(3.75rem+env(safe-area-inset-top))] z-20 -mx-4 bg-slate-50/95 px-4 py-2 backdrop-blur-md dark:bg-slate-950/95">
+      <div className="sticky top-[calc(3.25rem+env(safe-area-inset-top))] z-20 -mx-4 bg-slate-50/95 px-4 py-2 backdrop-blur-md dark:bg-slate-950/95">
         <SearchBar
           ref={inputRef}
           value={query}
