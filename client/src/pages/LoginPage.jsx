@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../lib/auth.jsx';
 import { Field } from '../components/Field.jsx';
+import PhoneInput from '../components/PhoneInput.jsx';
 import { CarIcon, ShieldIcon } from '../components/Icons.jsx';
 import { InlineSpinner } from '../components/States.jsx';
 
@@ -62,19 +63,7 @@ export default function LoginPage() {
           </p>
 
           <form onSubmit={submit} className="mt-5 space-y-4">
-            <Field label="Phone number" htmlFor="login-phone">
-              <input
-                id="login-phone"
-                type="tel"
-                inputMode="tel"
-                autoComplete="tel"
-                required
-                placeholder="98765 43210"
-                className="input"
-                value={phone}
-                onChange={(event) => setPhone(event.target.value)}
-              />
-            </Field>
+            <PhoneInput id="login-phone" value={phone} onChange={setPhone} required />
 
             <Field label="Password" htmlFor="login-password">
               <div className="relative">

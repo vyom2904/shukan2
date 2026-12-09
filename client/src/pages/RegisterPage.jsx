@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../lib/auth.jsx';
 import { TextInput } from '../components/Field.jsx';
 import FlatPicker from '../components/FlatPicker.jsx';
+import PhoneInput from '../components/PhoneInput.jsx';
 import { ArrowLeftIcon, CarIcon, CheckCircleIcon, ShieldIcon } from '../components/Icons.jsx';
 import { InlineSpinner } from '../components/States.jsx';
 import { MEMBER_ROLES } from '../lib/format.js';
@@ -153,17 +154,12 @@ export default function RegisterPage() {
             </select>
           </div>
 
-          <TextInput
+          <PhoneInput
             id="reg-phone"
-            label="Phone number"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
             required
-            placeholder="98765 43210"
             hint="This is the number other residents will call if your car is blocking theirs."
             value={form.phone}
-            onChange={update('phone')}
+            onChange={(phone) => setForm((current) => ({ ...current, phone }))}
           />
 
           <TextInput

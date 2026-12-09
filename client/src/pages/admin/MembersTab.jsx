@@ -4,6 +4,7 @@ import { MEMBER_ROLES, roleLabel } from '../../lib/format.js';
 import { useDebouncedValue } from '../../lib/hooks.js';
 import { Alert, Field, TextInput } from '../../components/Field.jsx';
 import FlatPicker from '../../components/FlatPicker.jsx';
+import PhoneInput from '../../components/PhoneInput.jsx';
 import { InlineSpinner } from '../../components/States.jsx';
 import Modal from '../../components/Modal.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog.jsx';
@@ -73,23 +74,21 @@ function MemberForm({ token, member, onClose, onSaved }) {
       <form onSubmit={submit} className="space-y-3">
         <TextInput id="m-name" label="Full name" required value={form.name} onChange={update('name')} />
 
-        <div className="grid grid-cols-2 gap-3">
-          <TextInput
-            id="m-phone"
-            label="Phone"
-            type="tel"
-            required
-            value={form.phone}
-            onChange={update('phone')}
-          />
-          <TextInput
-            id="m-email"
-            label="Email (optional)"
-            type="email"
-            value={form.email}
-            onChange={update('email')}
-          />
-        </div>
+        <PhoneInput
+          id="m-phone"
+          label="Phone"
+          required
+          value={form.phone}
+          onChange={(phone) => setForm((current) => ({ ...current, phone }))}
+        />
+
+        <TextInput
+          id="m-email"
+          label="Email (optional)"
+          type="email"
+          value={form.email}
+          onChange={update('email')}
+        />
 
         <FlatPicker
           idPrefix="m-flat"
