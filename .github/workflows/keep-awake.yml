@@ -1,0 +1,27 @@
+# Keeps the free Render API from sleeping.
+# Render stops a free service after 15 quiet minutes; the next visitor then waits ~50 s.
+# This job calls the health endpoint every 10 minutes so the service stays awake.
+#
+# Notes:
+# - GitHub runs scheduled jobs on the default branch only.
+# - GitHub can delay a scheduled run by a few minutes when it is busy. That is fine here.
+# - GitHub disables scheduled jobs after 60 days with no repository activity.
+#   If the app ever feels slow again, open the Actions tab and press "Enable workflow".
+name: Keep the API awake
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the health endpoint
+        run: |
+          echo "Pinging https://shukan2-api.onrender.com/api/health"
+          curl -fsS --max-time 90 --retry 2 --retry-delay 10 \
+            https://shukan2-api.onrender.com/api/health
+          echo
+          echo "API is awake."
