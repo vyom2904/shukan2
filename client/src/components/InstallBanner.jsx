@@ -75,7 +75,7 @@ export default function InstallBanner() {
           </span>
 
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Install shukan2 on this phone</p>
+            <p className="text-sm font-semibold">Install Shukan2 on this phone</p>
             <p className="mt-0.5 text-xs leading-relaxed opacity-90">
               {mode === 'ios'
                 ? 'Tap Share, then “Add to Home Screen”. It opens full screen, like an app.'

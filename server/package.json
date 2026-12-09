@@ -2,7 +2,7 @@
   "name": "shukan2-server",
   "version": "1.0.0",
   "private": true,
-  "description": "shukan2 REST API - resident & vehicle directory for a housing society",
+  "description": "Shukan2 REST API - resident & vehicle directory for a housing society",
   "type": "module",
   "main": "src/index.js",
   "engines": {

@@ -103,7 +103,7 @@ export default function RegisterPage() {
             <CarIcon className="h-5 w-5" />
           </span>
           <div>
-            <p className="text-base font-bold leading-tight">shukan2</p>
+            <p className="text-base font-bold leading-tight">Shukan2</p>
             <p className="text-xs text-slate-500 dark:text-slate-400">Society directory</p>
           </div>
         </div>

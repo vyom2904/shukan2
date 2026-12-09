@@ -40,7 +40,7 @@ export default function LoginPage() {
             <CarIcon className="h-6 w-6" />
           </span>
           <div>
-            <p className="text-xl font-bold leading-tight">shukan2</p>
+            <p className="text-xl font-bold leading-tight">Shukan2</p>
             <p className="text-sm text-white/70">Society directory</p>
           </div>
         </div>

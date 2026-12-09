@@ -1,4 +1,4 @@
-# shukan2
+# Shukan2
 
 A mobile-first PWA that answers one question in seconds: **"Whose car is blocking me?"**
 
@@ -307,7 +307,7 @@ The app must be served over **HTTPS** (Vercel/Netlify provide this; `localhost` 
 
 1. Open the site → tap the **⋮** menu.
 2. Tap **Install app** (or *Add to Home screen*).
-3. Confirm — shukan2 appears in the app drawer and opens full-screen.
+3. Confirm — Shukan2 appears in the app drawer and opens full-screen.
 
 **iPhone / iPad (Safari — Chrome on iOS cannot install PWAs)**
 

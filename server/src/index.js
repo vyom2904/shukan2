@@ -7,7 +7,7 @@ async function main() {
   const app = createApp();
 
   const server = app.listen(env.port, '0.0.0.0', () => {
-    console.log(`[api] shukan2 listening on port ${env.port} (${env.nodeEnv})`);
+    console.log(`[api] Shukan2 listening on port ${env.port} (${env.nodeEnv})`);
     console.log(`[api] allowed browser origins: ${env.clientOrigins.join(', ')}`);
   });
 

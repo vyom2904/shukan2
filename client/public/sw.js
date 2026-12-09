@@ -1,5 +1,5 @@
-/* shukan2 service worker: caches the app shell, never caches private API data. */
-const CACHE_NAME = 'shukan2-shell-v3';
+/* Shukan2 service worker: caches the app shell, never caches private API data. */
+const CACHE_NAME = 'Shukan2-shell-v4';
 const SHELL_ASSETS = [
   '/',
   '/index.html',

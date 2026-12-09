@@ -137,12 +137,12 @@ export default function Layout({ children }) {
           style={{ height: 'env(safe-area-inset-top)' }}
         />
         <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-1.5">
-            <Link to="/" className="flex items-center gap-2.5" aria-label="shukan2 home">
+            <Link to="/" className="flex items-center gap-2.5" aria-label="Shukan2 home">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-600 text-white shadow-sm">
                 <CarIcon className="h-5 w-5" />
               </span>
               <span className="leading-tight">
-                <span className="block text-base font-bold">shukan2</span>
+                <span className="block text-base font-bold">Shukan2</span>
                 <span className="block text-[11px] font-medium text-slate-500 dark:text-slate-400">
                   Society directory
                 </span>

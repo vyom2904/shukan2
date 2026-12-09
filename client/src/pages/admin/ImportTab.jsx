@@ -61,7 +61,7 @@ export default function ImportTab({ token }) {
           <button
             type="button"
             className="btn-secondary text-sm"
-            onClick={() => downloadCsv('/admin/import/template', 'shukan2-import-template.csv', token)}
+            onClick={() => downloadCsv('/admin/import/template', 'Shukan2-import-template.csv', token)}
           >
             <DownloadIcon className="h-4 w-4" />
             Download template
@@ -124,7 +124,7 @@ export default function ImportTab({ token }) {
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => downloadCsv('/admin/export?type=members', 'shukan2-members.csv', token)}
+            onClick={() => downloadCsv('/admin/export?type=members', 'Shukan2-members.csv', token)}
           >
             <DownloadIcon className="h-4 w-4" />
             Members CSV
@@ -132,7 +132,7 @@ export default function ImportTab({ token }) {
           <button
             type="button"
             className="btn-secondary"
-            onClick={() => downloadCsv('/admin/export?type=vehicles', 'shukan2-vehicles.csv', token)}
+            onClick={() => downloadCsv('/admin/export?type=vehicles', 'Shukan2-vehicles.csv', token)}
           >
             <DownloadIcon className="h-4 w-4" />
             Vehicles CSV

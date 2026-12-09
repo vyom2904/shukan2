@@ -1,5 +1,5 @@
 /**
- * Draws the shukan2 app icon (a car on an indigo gradient) and writes
+ * Draws the Shukan2 app icon (a car on an indigo gradient) and writes
  * the PNG sizes the manifest and iOS need. Pure Node, no image libraries.
  *
  *   node scripts/generate-icons.mjs
