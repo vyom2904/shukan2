@@ -130,8 +130,8 @@ export default function Layout({ children }) {
   return (
     <div className="min-h-dvh">
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/85">
-        <div className="safe-top">
-          <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2.5">
+        <div>
+          <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))]">
             <Link to="/" className="flex items-center gap-2.5" aria-label="shukan2 home">
               <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-600 text-white shadow-sm">
                 <CarIcon className="h-5 w-5" />
