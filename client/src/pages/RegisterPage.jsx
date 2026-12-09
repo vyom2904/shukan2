@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { useAuth } from '../lib/auth.jsx';
 import { TextInput } from '../components/Field.jsx';
 import FlatPicker from '../components/FlatPicker.jsx';
-import { CheckIcon, ShieldIcon } from '../components/Icons.jsx';
+import { ArrowLeftIcon, CarIcon, CheckCircleIcon, ShieldIcon } from '../components/Icons.jsx';
 import { InlineSpinner } from '../components/States.jsx';
 import { MEMBER_ROLES } from '../lib/format.js';
 
@@ -69,34 +70,52 @@ export default function RegisterPage() {
   if (done) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
-        <div className="card w-full max-w-md p-6 text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="card w-full max-w-md p-6 text-center"
+        >
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
-            <CheckIcon className="h-8 w-8" />
+            <CheckCircleIcon className="h-8 w-8" />
           </span>
           <h1 className="mt-4 text-2xl font-bold">Request sent</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            Your registration is waiting for approval by the society committee. Once approved you can sign in with
-            your phone number and password.
+            Your registration is waiting for approval by the society committee. Once approved you can sign in with your
+            phone number and password.
           </p>
-          <p className="mt-3 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <p className="mt-3 rounded-2xl bg-slate-100 px-3 py-2 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             This usually takes a few hours. Ask the secretary if it is urgent.
           </p>
           <Link to="/login" className="btn-primary mt-5 w-full">
             Back to sign in
           </Link>
-        </div>
+        </motion.div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-dvh bg-slate-50 px-4 py-8 dark:bg-slate-950">
+    <div className="min-h-dvh bg-slate-50 px-4 pb-10 pt-[calc(1.5rem+env(safe-area-inset-top))] dark:bg-slate-950">
       <div className="mx-auto w-full max-w-md">
-        <Link to="/login" className="text-sm font-semibold text-brand-700 dark:text-brand-300">
-          ← Back to sign in
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl bg-brand-600 text-white">
+            <CarIcon className="h-5 w-5" />
+          </span>
+          <div>
+            <p className="text-base font-bold leading-tight">shukan2</p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Society directory</p>
+          </div>
+        </div>
+
+        <Link
+          to="/login"
+          className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 dark:text-brand-300"
+        >
+          <ArrowLeftIcon className="h-4 w-4" />
+          Back to sign in
         </Link>
 
-        <h1 className="mt-4 text-3xl font-bold">Join the directory</h1>
+        <h1 className="mt-3 text-3xl font-bold">Join the directory</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           {invited
             ? 'You opened the society invite link. Fill in your details and the committee will approve you.'
@@ -180,7 +199,7 @@ export default function RegisterPage() {
             />
           </div>
 
-          <div className="rounded-xl bg-slate-100 p-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+          <div className="rounded-2xl bg-slate-100 p-3 text-xs leading-relaxed text-slate-600 dark:bg-slate-800 dark:text-slate-300">
             <p className="flex items-center gap-1.5 font-semibold text-slate-700 dark:text-slate-200">
               <ShieldIcon className="h-4 w-4" /> Privacy note
             </p>
@@ -192,7 +211,10 @@ export default function RegisterPage() {
           </div>
 
           {error ? (
-            <div role="alert" className="rounded-xl bg-rose-50 px-3.5 py-3 text-sm font-medium text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">
+            <div
+              role="alert"
+              className="rounded-2xl bg-rose-50 px-3.5 py-3 text-sm font-medium text-rose-800 dark:bg-rose-900/30 dark:text-rose-200"
+            >
               {error}
             </div>
           ) : null}

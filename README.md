@@ -7,7 +7,7 @@ the owner's flat and a big **Call** / **WhatsApp** button. The directory is priv
 committee can sign in and see phone numbers.
 
 ```
-client/   React 18 + Vite + Tailwind (installable PWA)
+client/   React 18 + Vite + Tailwind + framer-motion + lucide-react (installable PWA)
 server/   Node.js + Express + Mongoose REST API (JWT auth)
 ```
 

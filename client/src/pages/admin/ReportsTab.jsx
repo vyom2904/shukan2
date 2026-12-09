@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiRequest } from '../../lib/api.js';
-import { prettyPlate, timeAgo } from '../../lib/format.js';
+import { timeAgo } from '../../lib/format.js';
 import { Alert } from '../../components/Field.jsx';
 import { InlineSpinner } from '../../components/States.jsx';
 import { CheckIcon, RefreshIcon } from '../../components/Icons.jsx';
+import PlateBadge from '../../components/ui/PlateBadge.jsx';
 
 export default function ReportsTab({ token }) {
   const [status, setStatus] = useState('open');
@@ -86,7 +87,7 @@ export default function ReportsTab({ token }) {
             <li key={report.id} className="card p-3.5">
               <div className="flex items-start gap-3">
                 <div className="min-w-0 flex-1">
-                  <p className="font-mono text-base font-bold tracking-wide">{prettyPlate(report.vehicleNumber)}</p>
+                  <PlateBadge value={report.vehicleNumber} size="sm" />
                   <p className="text-sm text-slate-600 dark:text-slate-300">
                     Reported by {report.reporterName} · Flat {report.reporterFlat}
                   </p>

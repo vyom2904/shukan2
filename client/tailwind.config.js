@@ -17,6 +17,10 @@ export default {
           800: '#3730a3',
           900: '#312e81',
         },
+        ink: {
+          DEFAULT: '#0f172a',
+          soft: '#334155',
+        },
       },
       fontFamily: {
         sans: [
@@ -30,17 +34,25 @@ export default {
         ],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
+      borderRadius: {
+        '4xl': '2rem',
+      },
       boxShadow: {
-        card: '0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px -12px rgba(15, 23, 42, 0.18)',
+        soft: '0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -18px rgba(15, 23, 42, 0.28)',
+        lift: '0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 40px -20px rgba(15, 23, 42, 0.35)',
+        plate: 'inset 0 0 0 2px rgba(15, 23, 42, 0.9)',
       },
       keyframes: {
         'fade-in': {
-          '0%': { opacity: '0', transform: 'translateY(4px)' },
+          '0%': { opacity: '0', transform: 'translateY(6px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        shimmer: {
+          '100%': { transform: 'translateX(100%)' },
         },
       },
       animation: {
-        'fade-in': 'fade-in 160ms ease-out',
+        'fade-in': 'fade-in 180ms ease-out',
       },
     },
   },

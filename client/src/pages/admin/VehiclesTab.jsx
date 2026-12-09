@@ -7,6 +7,7 @@ import { InlineSpinner } from '../../components/States.jsx';
 import Modal from '../../components/Modal.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog.jsx';
 import { EditIcon, PlusIcon, TrashIcon } from '../../components/Icons.jsx';
+import PlateBadge from '../../components/ui/PlateBadge.jsx';
 
 function VehicleForm({ token, vehicle, members, onClose, onSaved }) {
   const isEdit = Boolean(vehicle?.id);
@@ -237,7 +238,7 @@ export default function VehiclesTab({ token }) {
           {vehicles.map((vehicle) => (
             <li key={vehicle.id} className="card flex items-center gap-3 p-3.5">
               <div className="min-w-0 flex-1">
-                <p className="font-mono text-base font-bold tracking-wide">{prettyPlate(vehicle.vehicleNumber)}</p>
+                <PlateBadge value={vehicle.vehicleNumber} size="sm" />
                 <p className="truncate text-sm text-slate-600 dark:text-slate-300">
                   {vehicleTitle(vehicle)}
                   {vehicle.color ? ` · ${vehicle.color}` : ''}

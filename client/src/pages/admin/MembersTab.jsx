@@ -8,6 +8,7 @@ import { InlineSpinner } from '../../components/States.jsx';
 import Modal from '../../components/Modal.jsx';
 import ConfirmDialog from '../../components/ConfirmDialog.jsx';
 import { CheckIcon, EditIcon, PlusIcon, TrashIcon } from '../../components/Icons.jsx';
+import Avatar from '../../components/ui/Avatar.jsx';
 
 const STATUSES = [
   { value: 'all', label: 'All statuses' },
@@ -282,6 +283,7 @@ export default function MembersTab({ token }) {
           {members.map((member) => (
             <li key={member.id} className="card p-3.5">
               <div className="flex items-start gap-3">
+                <Avatar name={member.name} photoUrl={member.photoUrl} size="sm" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="font-semibold">{member.name}</p>
