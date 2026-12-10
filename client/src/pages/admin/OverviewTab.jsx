@@ -1,19 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { apiRequest } from '../../lib/api.js';
-import { roleLabel, timeAgo } from '../../lib/format.js';
+import { roleLabel } from '../../lib/format.js';
 import { Alert } from '../../components/Field.jsx';
 import { InlineSpinner } from '../../components/States.jsx';
-import Avatar from '../../components/ui/Avatar.jsx';
-import Chip from '../../components/ui/Chip.jsx';
 import {
   CarIcon,
-  CheckIcon,
   ClipboardIcon,
   InboxIcon,
   QrIcon,
-  ShieldAlertIcon,
   UsersIcon,
-  XIcon,
 } from '../../components/Icons.jsx';
 
 function Stat({ label, value, icon: Icon, tone = 'neutral' }) {
@@ -43,21 +38,14 @@ const ACTIONS = [
 
 export default function OverviewTab({ token, onNavigate }) {
   const [stats, setStats] = useState(null);
-  const [pending, setPending] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [acting, setActing] = useState('');
   const [notice, setNotice] = useState('');
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const [statsData, pendingData] = await Promise.all([
-        apiRequest('/admin/stats', { token }),
-        apiRequest('/members?status=pending&limit=50', { token }),
-      ]);
-      setStats(statsData);
-      setPending(pendingData.members || []);
+      setStats(await apiRequest('/admin/stats', { token }));
       setError('');
     } catch (err) {
       setError(err.message);
@@ -69,20 +57,6 @@ export default function OverviewTab({ token, onNavigate }) {
   useEffect(() => {
     load();
   }, [load]);
-
-  async function decide(member, action) {
-    setActing(member.id);
-    setNotice('');
-    try {
-      await apiRequest(`/members/${member.id}/${action}`, { method: 'POST', token });
-      setNotice(`${member.name} ${action === 'approve' ? 'approved' : 'rejected'}.`);
-      await load();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setActing('');
-    }
-  }
 
   if (loading) {
     return (
@@ -100,58 +74,9 @@ export default function OverviewTab({ token, onNavigate }) {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <Stat label="Residents" value={stats?.members ?? '—'} icon={UsersIcon} />
         <Stat label="Vehicles" value={stats?.vehicles ?? '—'} icon={CarIcon} tone="brand" />
-        <Stat label="Pending" value={stats?.pending ?? '—'} icon={ShieldAlertIcon} tone="warning" />
         <Stat label="Open reports" value={stats?.openReports ?? '—'} icon={InboxIcon} tone="warning" />
       </div>
 
-      <section className="card p-4">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Pending approvals</h2>
-          <Chip tone="warning">{pending.length}</Chip>
-        </div>
-
-        {pending.length === 0 ? (
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">No requests waiting. All caught up.</p>
-        ) : (
-          <ul className="mt-3 space-y-2.5">
-            {pending.map((member) => (
-              <li key={member.id} className="rounded-2xl border border-slate-200 p-3 dark:border-slate-700">
-                <div className="flex items-start gap-3">
-                  <Avatar name={member.name} photoUrl={member.photoUrl} size="sm" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{member.name}</p>
-                    <p className="text-sm text-slate-600 dark:text-slate-300">
-                      Flat {member.flatLabel} · {roleLabel(member.role)}
-                    </p>
-                    <p className="font-mono text-sm text-slate-500 dark:text-slate-400">{member.phone}</p>
-                    <p className="mt-0.5 text-xs text-slate-400">Requested {timeAgo(member.createdAt)}</p>
-                  </div>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    className="btn bg-emerald-600 text-white hover:bg-emerald-700"
-                    onClick={() => decide(member, 'approve')}
-                    disabled={acting === member.id}
-                  >
-                    {acting === member.id ? <InlineSpinner /> : <CheckIcon />}
-                    Approve
-                  </button>
-                  <button
-                    type="button"
-                    className="btn-secondary"
-                    onClick={() => decide(member, 'reject')}
-                    disabled={acting === member.id}
-                  >
-                    <XIcon />
-                    Reject
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
 
       <div className="grid gap-3 sm:grid-cols-2">
         {ACTIONS.map((action) => (

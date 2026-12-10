@@ -14,7 +14,7 @@ import Avatar from '../../components/ui/Avatar.jsx';
 const STATUSES = [
   { value: 'all', label: 'All statuses' },
   { value: 'active', label: 'Active' },
-  { value: 'pending', label: 'Pending approval' },
+  { value: 'pending', label: 'Not active' },
   { value: 'rejected', label: 'Rejected' },
 ];
 
@@ -110,7 +110,7 @@ function MemberForm({ token, member, onClose, onSaved }) {
           <Field label="Status" htmlFor="m-status">
             <select id="m-status" className="input" value={form.status} onChange={update('status')}>
               <option value="active">Active</option>
-              <option value="pending">Pending approval</option>
+              <option value="pending">Not active</option>
               <option value="rejected">Rejected</option>
             </select>
           </Field>

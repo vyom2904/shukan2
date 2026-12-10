@@ -53,7 +53,7 @@ export default function LoginPage() {
         >
           <h1 className="text-2xl font-bold">Sign in</h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            For approved residents. New here?{' '}
+            New here?{' '}
             <Link
               to="/register"
               className="font-semibold text-brand-700 underline-offset-2 hover:underline dark:text-brand-300"
@@ -104,7 +104,7 @@ export default function LoginPage() {
 
           <p className="mt-4 flex items-start gap-1.5 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             <ShieldIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            Only approved residents can see contact numbers. Your number is never shown on the public internet.
+            Only signed-in residents can see contact numbers. Your number is never shown on the public internet.
           </p>
         </motion.div>
 

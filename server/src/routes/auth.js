@@ -52,7 +52,7 @@ router.post(
       flatNumber: flat.flatNumber,
       wing: flat.wing,
       role,
-      status: 'pending',
+      status: 'active',
       isActive: true,
     });
     await member.setPassword(password);
@@ -64,14 +64,13 @@ router.post(
         action: 'register.requested',
         targetType: 'member',
         targetId: member._id,
-        description: `${name} (${flat.wing ? `${flat.wing}-${flat.flatNumber}` : flat.flatNumber}) requested access`,
+        description: `${name} (${flat.wing ? `${flat.wing}-${flat.flatNumber}` : flat.flatNumber}) joined the directory`,
       }
     );
 
     res.status(201).json({
-      message:
-        'Registration received. A committee admin will verify your details and approve your access.',
-      status: 'pending',
+      message: 'You are registered. Sign in with your phone number and password.',
+      status: 'active',
     });
   })
 );
@@ -101,13 +100,8 @@ router.post(
     if (!member.isActive) {
       throw new ApiError(403, 'This account has been deactivated. Please contact the committee.');
     }
-    if (member.status !== 'active') {
-      throw new ApiError(
-        403,
-        member.status === 'rejected'
-          ? 'Your registration was not approved. Please contact the committee.'
-          : 'Your account is still awaiting committee approval.'
-      );
+    if (member.status === 'rejected') {
+      throw new ApiError(403, 'Your registration was not approved. Please contact the committee.');
     }
 
     member.lastLoginAt = new Date();
@@ -211,12 +205,7 @@ router.post(
 
     await recordAudit(
       { user: req.user, ip: req.ip, headers: req.headers },
-      {
-        action: 'vehicle.added',
-        targetType: 'vehicle',
-        targetId: vehicle._id,
-        description: `Added own vehicle ${vehicle.vehicleNumber}`,
-      }
+      { action: 'vehicle.added', targetType: 'vehicle', targetId: vehicle._id, description: `Added own vehicle ${vehicle.vehicleNumber}` }
     );
 
     res.status(201).json({ message: 'Vehicle added', vehicle: serializeVehicle(vehicle) });
@@ -252,12 +241,7 @@ router.patch(
     await vehicle.save();
     await recordAudit(
       { user: req.user, ip: req.ip, headers: req.headers },
-      {
-        action: 'vehicle.updated',
-        targetType: 'vehicle',
-        targetId: vehicle._id,
-        description: `Updated own vehicle ${vehicle.vehicleNumber}`,
-      }
+      { action: 'vehicle.updated', targetType: 'vehicle', targetId: vehicle._id, description: `Updated own vehicle ${vehicle.vehicleNumber}` }
     );
 
     res.json({ message: 'Vehicle updated', vehicle: serializeVehicle(vehicle) });
@@ -269,20 +253,12 @@ router.delete(
   requireAuth,
   writeLimiter,
   asyncHandler(async (req, res) => {
-    const vehicle = await Vehicle.findOneAndDelete({
-      _id: readId(req.params.id),
-      owner: req.user._id,
-    });
+    const vehicle = await Vehicle.findOneAndDelete({ _id: readId(req.params.id), owner: req.user._id });
     if (!vehicle) throw new ApiError(404, 'Vehicle not found on your account');
 
     await recordAudit(
       { user: req.user, ip: req.ip, headers: req.headers },
-      {
-        action: 'vehicle.removed',
-        targetType: 'vehicle',
-        targetId: vehicle._id,
-        description: `Removed own vehicle ${vehicle.vehicleNumber}`,
-      }
+      { action: 'vehicle.removed', targetType: 'vehicle', targetId: vehicle._id, description: `Removed own vehicle ${vehicle.vehicleNumber}` }
     );
 
     res.json({ message: 'Vehicle removed' });

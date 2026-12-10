@@ -69,7 +69,7 @@ function VehicleForm({ token, vehicle, onClose, onSaved }) {
     <BottomSheet
       open
       title={isEdit ? 'Edit vehicle' : 'Add a vehicle'}
-      description="It becomes searchable by all approved residents."
+      description="It becomes searchable by every resident."
       onClose={onClose}
     >
       <form onSubmit={submit} className="space-y-3">

@@ -19,7 +19,7 @@ const memberSchema = new Schema(
     role: { type: String, enum: MEMBER_ROLES, default: 'owner' },
     photoUrl: { type: String, trim: true, default: '', maxlength: 500 },
     isActive: { type: Boolean, default: true },
-    status: { type: String, enum: MEMBER_STATUS, default: 'pending', index: true },
+    status: { type: String, enum: MEMBER_STATUS, default: 'active', index: true },
     isAdmin: { type: Boolean, default: false, index: true },
     passwordHash: { type: String, required: true, select: false },
     lastLoginAt: { type: Date },

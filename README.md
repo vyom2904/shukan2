@@ -3,7 +3,7 @@
 A mobile-first PWA that answers one question in seconds: **"Whose car is blocking me?"**
 
 A resident types any part of a number plate, a car model, a neighbour's name or a flat number and immediately sees
-the owner's flat and a big **Call** / **WhatsApp** button. The directory is private: only residents approved by the
+the owner's flat and a big **Call** / **WhatsApp** button. The directory is private: only signed-in residents
 committee can sign in and see phone numbers.
 
 ```
@@ -21,9 +21,9 @@ server/   Node.js + Express + Mongoose REST API (JWT auth)
 | Flats | Fixed society layout: **A** and **B** blocks have 4 floors with 4 flats each (`A-101`–`A-404`, `B-101`–`B-404`), **C** block is row houses `C-1`–`C-5`, **D** block is row houses `D-1`–`D-10`. Registration, admin editing and CSV import only accept these. |
 | Result cards | Plate, model, colour, owner name, flat, role, phone + **Call** (`tel:`) and **WhatsApp** (`wa.me` with a pre-filled "please move your car" message). |
 | Unknown vehicle | Zero results shows "Not registered – possibly a visitor" and a report form that lands in the admin panel. |
-| Residents | Register (pending), sign in with phone + password, edit own name/email/photo, change password, add/remove own vehicles. |
+| Residents | Register, sign in with phone + password, edit own name/email/photo, change password, add/remove own vehicles. |
 | Admin | Approve/reject residents, full member & vehicle CRUD, search/filter, CSV import + export, visitor reports, audit log, invite link & QR. |
-| Privacy | Directory requires auth + approval. Passwords hashed with bcrypt. Helmet, strict CORS, rate limits on login/search/writes. Every admin action audited. |
+| Privacy | Directory requires sign in. Every new member gets access immediately. Passwords hashed with bcrypt. Helmet, strict CORS, rate limits on login/search/writes. Every admin action audited. |
 | PWA | Manifest, service worker, generated icons, installable on Android and iPhone, dark mode, large touch targets. |
 | Offline | App shell cached by the service worker; every search is merged into a device-local directory copy so a saved car can still be found with no signal. |
 
@@ -108,7 +108,7 @@ Vite proxies `/api` to `http://127.0.0.1:4000`, so no `VITE_API_URL` is needed i
 | --- | --- | --- |
 | Committee admin | `9876543210` | `Admin@12345` |
 | Resident (Rajesh, A-101) | `9820011001` | `Resident@123` |
-| Pending request (Neha, D-6) | `9820011021` | `Resident@123` — sign-in blocked until approved |
+| A resident account | `9820011021` | `Resident@123` | sign in right away; an admin can still block an account |
 
 Try searching: `4521`, `MH12 4521`, `white swift`, `B-204`, `rajesh`.
 
@@ -168,7 +168,7 @@ All endpoints are under `/api`. Everything except `health`, `auth/register` and 
 | Method | Path | Who | Purpose |
 | --- | --- | --- | --- |
 | GET | `/health` | public | Uptime + DB state |
-| POST | `/auth/register` | public | Request access (creates a pending member) |
+| POST | `/auth/register` | public | Create a member (access is active straight away) |
 | POST | `/auth/login` | public | Phone + password → JWT |
 | GET | `/auth/me` | resident | Profile + own vehicles |
 | PATCH | `/auth/me` | resident | Edit name/email/photo/password |
@@ -202,7 +202,7 @@ All endpoints are under `/api`. Everything except `health`, `auth/register` and 
 
 ## 5. Privacy & security
 
-* Phone numbers are returned only to authenticated, admin-approved residents; the API gates every directory route.
+* Phone numbers are returned only to signed-in residents; the API gates every directory route.
 * Pending and rejected accounts cannot sign in (`403` with a clear message).
 * Passwords are hashed with bcrypt (cost 10) and never returned by the API.
 * `helmet` security headers, strict CORS allow-list, JSON body limit, Mongo query sanitising through Mongoose casting,
@@ -292,7 +292,7 @@ redirect). Set `VITE_API_URL` in Site settings → Environment variables.
 - [ ] `https://<api>/api/health` shows `database: connected`
 - [ ] Sign in as admin on the deployed frontend
 - [ ] Admin → Invite shows the public domain (not `localhost`) and the QR renders
-- [ ] Register a test resident → approve them → sign in on a phone
+- [ ] Register a test resident → sign in immediately on a phone
 - [ ] Search your own car number and tap **Call** / **WhatsApp**
 - [ ] Search an unknown number → **Report to admin** → the report appears in the admin panel
 - [ ] Install the PWA, then open it in airplane mode after one search — the saved car is still found
@@ -328,8 +328,8 @@ Admin → **Invite** tab:
 * **Share on WhatsApp** — opens WhatsApp with a ready message.
 * **Download QR code** — print it for the lift, notice board or gate.
 
-Residents who open the link land on the registration form. They appear in Admin → **Overview → Pending approvals**;
-nothing is visible to them until a committee member approves. Rejecting keeps the account blocked.
+Residents who open the link land on the registration form and get access straight away. Admins can still block an account
+in Admin → **Members**, and a blocked account cannot sign in.
 
 ---
 

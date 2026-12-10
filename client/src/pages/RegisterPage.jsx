@@ -23,7 +23,7 @@ const emptyForm = {
 export default function RegisterPage() {
   const { register } = useAuth();
   const [searchParams] = useSearchParams();
-  const invited = searchParams.get('invite') === 'society';
+  void searchParams.get;
 
   const [form, setForm] = useState(emptyForm);
   const [busy, setBusy] = useState(false);
@@ -79,13 +79,12 @@ export default function RegisterPage() {
           <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300">
             <CheckCircleIcon className="h-8 w-8" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold">Request sent</h1>
+          <h1 className="mt-4 text-2xl font-bold">You are in</h1>
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            Your registration is waiting for approval by the society committee. Once approved you can sign in with your
-            phone number and password.
+            Your account is ready. Sign in with your phone number and password.
           </p>
           <p className="mt-3 rounded-2xl bg-slate-100 px-3 py-2 text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-            This usually takes a few hours. Ask the secretary if it is urgent.
+            Your details are visible only to other signed-in residents. Nobody on the open internet can see them.
           </p>
           <Link to="/login" className="btn-primary mt-5 w-full">
             Back to sign in
@@ -118,9 +117,7 @@ export default function RegisterPage() {
 
         <h1 className="mt-3 text-3xl font-bold">Join the directory</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-          {invited
-            ? 'You opened the society invite link. Fill in your details and the committee will approve you.'
-            : 'Register with your society details. The committee verifies every request before the directory unlocks.'}
+          Fill in your details and you are in. No one has to approve you first.
         </p>
 
         <form onSubmit={submit} className="card mt-5 space-y-4 p-5">
@@ -200,9 +197,8 @@ export default function RegisterPage() {
               <ShieldIcon className="h-4 w-4" /> Privacy note
             </p>
             <p className="mt-1">
-              Your name, flat, vehicle numbers and phone number are visible only to signed-in residents who have been
-              approved by the committee. They are never shown on the public internet, and only committee admins can
-              export the directory. You can ask the committee to correct or delete your details at any time.
+              Your name, flat, vehicles and phone number are visible only to signed-in residents. They are never shown on the public
+              internet. Only admins can export the directory. You can ask the committee to correct or delete your details any time.
             </p>
           </div>
 
@@ -217,7 +213,7 @@ export default function RegisterPage() {
 
           <button type="submit" className="btn-primary w-full" disabled={busy}>
             {busy ? <InlineSpinner /> : null}
-            {busy ? 'Sending request…' : 'Request access'}
+            {busy ? 'Creating your account…' : 'Create my account'}
           </button>
         </form>
       </div>

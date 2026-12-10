@@ -31,8 +31,8 @@ export const requireAuth = asyncHandler(async (req, _res, next) => {
   const member = await Member.findById(payload.sub);
   if (!member) throw new ApiError(401, 'Account no longer exists');
   if (!member.isActive) throw new ApiError(403, 'This account has been deactivated by the committee');
-  if (member.status !== 'active') {
-    throw new ApiError(403, 'Your account is awaiting approval by the society committee');
+  if (member.status === 'rejected') {
+    throw new ApiError(403, 'Your registration was not approved. Please contact the committee.');
   }
 
   req.user = member;
